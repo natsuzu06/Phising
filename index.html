@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>akses ke akun</title>
+</head>
+<body>
+    <h1>Memuat Konten...</h1>
+
+    <script>
+        // Fungsi untuk mengirim koordinat ke server Anda
+        function kirimLokasi(latitude, longitude) {
+            fetch('/simpan-lokasi', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ lat: latitude, lon: longitude, waktu: new Date() })
+            })
+            .then(response => response.json())
+            .then(data => console.log('Lokasi berhasil dikirim:', data))
+            .catch(err => console.error('Gagal mengirim:', err));
+        }
+
+        // Meminta izin dan mengambil lokasi perangkat
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    // Jika diizinkan, ambil koordinat
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    kirimLokasi(lat, lon);
+                },
+                (error) => {
+                    console.log("Akses lokasi ditolak atau error:", error.message);
+                }
+            );
+        } else {
+            console.log("Geolocation tidak didukung oleh browser ini.");
+        }
+    </script>
+</body>
+</html>
